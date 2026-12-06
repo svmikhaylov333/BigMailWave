@@ -1,0 +1,19 @@
+[project]
+name = "bigmailwave"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "MC"}
+]
+requires-python = "^3.13"
+package-mode = false
+dependencies = [
+    "django (>=6.1.4,<7.0.0)",
+    "load-dotenv (>=0.1.0,<0.2.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)",
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
