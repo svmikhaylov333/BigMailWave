@@ -12,7 +12,11 @@ class User(AbstractUser):
 
     token = models.CharField(max_length=100, verbose_name="token", blank=True, null=True)
 
-
+    ROLE_CHOICES = (
+        ('user', 'Пользователь'),
+        ('manager', 'Менеджер'),
+    )
+    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='user', verbose_name="Роль")
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
