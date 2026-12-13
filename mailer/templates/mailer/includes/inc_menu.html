@@ -2,7 +2,7 @@
     <h5 class="my-0 mr-md-auto font-weight-normal">BigMailWave</h5>
     <nav class="ms-5">
         <a class="p-2 btn btn-outline-primary" href="{% url 'mailer:recipient_list' %}">Получатели</a>
-        <a class="p-2 btn btn-outline-primary" href="#">Сообщения</a>
+        <a class="p-2 btn btn-outline-primary" href="{% url 'mailer:message_list' %}">Сообщения</a>
         <a class="p-2 btn btn-outline-primary" href="#">Рассылки</a>
 
         {% comment %}
