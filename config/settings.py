@@ -21,6 +21,9 @@ DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = ["*"]  # разрешаем доступ всем
 
+STATIC_URL = "static/"
+STATICFILES_DIRS = (BASE_DIR / "static",)
+
 
 # Application definition
 
