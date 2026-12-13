@@ -4,7 +4,7 @@ from django.db import models
 from django.utils import timezone
 
 class Recipient(models.Model):
-    email = models.EmailField(unique=True, verbose_name="Email")
+    email = models.EmailField(verbose_name="Email")
     full_name = models.CharField(max_length=255, verbose_name="Имя")
     comment = models.TextField(blank=True, verbose_name="Комментарий")
 
