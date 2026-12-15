@@ -3,15 +3,17 @@ from django.views.decorators.cache import cache_page
 
 from mailer.apps import MailerConfig
 from mailer.views import (RecipientListView, RecipientCreateView, RecipientUpdateView, RecipientDeleteView,
-    MessageListView, MessageCreateView, MessageUpdateView, MessageDeleteView,
-    BroadcastListView, BroadcastCreateView, BroadcastUpdateView, BroadcastDeleteView,
-)
+                          MessageListView, MessageCreateView, MessageUpdateView, MessageDeleteView,
+                          BroadcastListView, BroadcastCreateView, BroadcastUpdateView, BroadcastDeleteView, HomeView,
+                          )
 
 
 app_name = MailerConfig.name
 
 
 urlpatterns = [
+    path("", HomeView.as_view(), name="home"),
+
     path("recipients/", RecipientListView.as_view(), name="recipient_list"),
     path("recipients/create/", RecipientCreateView.as_view(), name="recipient_create"),
     path("recipients/<int:pk>/update/", RecipientUpdateView.as_view(), name="recipient_update"),

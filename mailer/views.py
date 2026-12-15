@@ -1,5 +1,6 @@
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.utils import timezone
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView, TemplateView
 from .models import *
 
 
@@ -22,7 +23,6 @@ class RecipientUpdateView(UpdateView):
 class RecipientDeleteView(DeleteView):
     model = Recipient
     success_url = reverse_lazy("mailer:recipient_list")
-
 
 
 
@@ -79,6 +79,26 @@ class BroadcastUpdateView(UpdateView):
 class BroadcastDeleteView(DeleteView):
     model = Broadcast
     success_url = reverse_lazy("mailer:broadcast_list")
+
+
+
+
+
+class HomeView(TemplateView):
+    template_name = "mailer/home_page.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        now = timezone.now()
+
+        #кол-во рассылок
+        context["total_broadcasts"] = Broadcast.objects.count()
+        # кол-во активных рассылок
+        context["active_broadcasts"] = Broadcast.objects.filter(start_time__lte=now, end_time__gte=now,).count()
+        # получатели
+        context["total_recipients"] = Recipient.objects.count()
+
+        return context
 
 
 
