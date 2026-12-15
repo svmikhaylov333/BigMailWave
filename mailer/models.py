@@ -57,9 +57,9 @@ class Broadcast(models.Model):
         ('started', 'Запущена'),
         ('finished', 'Завершена'),
     ]
-    start_time = models.DateTimeField(verbose_name="Дата и время начала отправки")
-    end_time = models.DateTimeField(verbose_name="Дата и время окончания отправки")
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, verbose_name="Статус")
+    start_time = models.DateTimeField(verbose_name="Дата и время начала отправки", help_text="Формат %d.%m.%Y %H:%M")
+    end_time = models.DateTimeField(verbose_name="Дата и время окончания отправки", help_text="Формат %d.%m.%Y %H:%M")
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="created",verbose_name="Статус")
     message = models.ForeignKey(Message, on_delete=models.SET_NULL, related_name='broadcasts', null=True, blank=True, verbose_name="Сообщение")
     recipients = models.ManyToManyField(Recipient, related_name="broadcast", verbose_name="Получатели")
 
@@ -73,7 +73,7 @@ class Broadcast(models.Model):
     )
 
     def clean(self):
-        if self.start_time and self.start_time < timezone.now():
+        if self.pk is None and self.start_time and self.start_time < timezone.now():
             raise ValidationError({'start_time': "Дата начала не может быть в прошлом."})
         if self.start_time and self.end_time and self.start_time >= self.end_time:
             raise ValidationError({'end_time': "Дата окончания должна быть позже даты начала."})

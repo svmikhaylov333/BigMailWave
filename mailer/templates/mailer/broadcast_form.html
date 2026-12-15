@@ -1,0 +1,14 @@
+{% extends 'mailer/home.html' %}
+{% block content %}
+<div class="container my-5">
+    <h2>{% if object %}Редактировать рассылку{% else %}Создать рассылку{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="{% url 'mailer:broadcast_list' %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}
+
+

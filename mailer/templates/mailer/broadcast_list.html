@@ -1,0 +1,37 @@
+{% extends 'mailer/home.html' %}
+{% block content %}
+<div class="container">
+    <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+        <h1 class="display-4">Рассылки</h1>
+    </div>
+    
+    <div class="mb-4">
+        <a href="{% url 'mailer:broadcast_create' %}" class="btn btn-primary">Создать рассылку</a>
+    </div>
+
+    <div class="row">
+        {% for b in broadcast_list %}
+            <div class="col-md-12 mb-4">
+                <div class="card box-shadow">
+                    <div class="card-body">
+                       <h5 class="card-title">Рассылка №{{ b.id }} ({{ b.get_status_display }})</h5>
+                        <p class="card-text"><strong>Тема:</strong> {{ b.message.subject }}</p>
+                        <p class="card-text">
+                            <small class="text-muted">
+
+                                Отправка с {{ b.start_time|date:"d.m.Y H:i" }} по {{ b.end_time|date:"d.m.Y H:i" }}
+                            </small>
+                        </p>
+                    </div>
+                    <div class="card-footer d-flex justify-content-start align-items-center gap-2">
+                        <a href="{% url 'mailer:broadcast_update' b.pk %}" class="btn btn-outline-primary">Изменить</a>
+                        <a href="{% url 'mailer:broadcast_delete' b.pk %}" class="btn btn-danger">Удалить</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>Рассылок пока нет :(</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

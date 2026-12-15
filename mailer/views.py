@@ -58,11 +58,22 @@ class BroadcastCreateView(CreateView):
     fields = ["start_time", "end_time", "message", "recipients"]
     success_url = reverse_lazy("mailer:broadcast_list")
 
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        form.fields["start_time"].input_formats = ["%d.%m.%Y %H:%M", "%Y-%m-%d %H:%M"]
+        form.fields["end_time"].input_formats = ["%d.%m.%Y %H:%M", "%Y-%m-%d %H:%M"]
+        return form
 
 class BroadcastUpdateView(UpdateView):
     model = Broadcast
     fields = ["start_time", "end_time", "message", "recipients"]
     success_url = reverse_lazy("mailer:broadcast_list")
+
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        form.fields["start_time"].input_formats = ["%d.%m.%Y %H:%M", "%Y-%m-%d %H:%M"]
+        form.fields["end_time"].input_formats = ["%d.%m.%Y %H:%M", "%Y-%m-%d %H:%M"]
+        return form
 
 
 class BroadcastDeleteView(DeleteView):
