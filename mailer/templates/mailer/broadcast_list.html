@@ -8,6 +8,12 @@
     <div class="mb-4">
         <a href="{% url 'mailer:broadcast_create' %}" class="btn btn-primary">Создать рассылку</a>
     </div>
+    <div class="mb-4 d-flex gap-2">
+        <a href="{% url 'mailer:broadcast_list' %}" class="btn btn-outline-secondary">Все</a>
+        <a href="?status=created" class="btn btn-outline-secondary">Создана</a>
+        <a href="?status=started" class="btn btn-outline-secondary">Запущена</a>
+        <a href="?status=finished" class="btn btn-outline-secondary">Завершена</a>
+    </div>
 
     <div class="row">
         {% for b in broadcast_list %}
@@ -26,6 +32,10 @@
                     <div class="card-footer d-flex justify-content-start align-items-center gap-2">
                         <a href="{% url 'mailer:broadcast_update' b.pk %}" class="btn btn-outline-primary">Изменить</a>
                         <a href="{% url 'mailer:broadcast_delete' b.pk %}" class="btn btn-danger">Удалить</a>
+                            <form method="post" action="{% url 'mailer:broadcast_send' b.pk %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success">Запустить</button>
+                            </form>
                     </div>
                 </div>
             </div>

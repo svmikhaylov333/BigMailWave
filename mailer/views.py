@@ -2,8 +2,10 @@ from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, TemplateView
 from .models import *
-
-
+from django.contrib import messages
+from django.shortcuts import redirect, get_object_or_404
+from django.views import View
+from .service import send_broadcast
 
 class RecipientListView(ListView):
     model = Recipient
@@ -52,6 +54,12 @@ class MessageDeleteView(DeleteView):
 class BroadcastListView(ListView):
     model = Broadcast
 
+    def get_queryset(self):
+        qs = super().get_queryset()
+        status = self.request.GET.get("status")
+        if status in ["created", "started", "finished"]:
+            qs = qs.filter(status=status)
+        return qs
 
 class BroadcastCreateView(CreateView):
     model = Broadcast
@@ -102,3 +110,17 @@ class HomeView(TemplateView):
 
 
 
+class BroadcastSendView(View):
+    def post(self, request, pk):
+        broadcast = get_object_or_404(Broadcast, pk=pk)
+        result = send_broadcast(broadcast)
+
+        if result["error"]:
+            messages.error(request, result["error"])
+        else:
+            messages.success(
+                request,
+                f"Рассылка отправлена. Успешно: {result['sent']}, ошибок: {result['failed']}."
+            )
+
+        return redirect("mailer:broadcast_list")

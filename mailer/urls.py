@@ -5,6 +5,7 @@ from mailer.apps import MailerConfig
 from mailer.views import (RecipientListView, RecipientCreateView, RecipientUpdateView, RecipientDeleteView,
                           MessageListView, MessageCreateView, MessageUpdateView, MessageDeleteView,
                           BroadcastListView, BroadcastCreateView, BroadcastUpdateView, BroadcastDeleteView, HomeView,
+                          BroadcastSendView,
                           )
 
 
@@ -29,6 +30,7 @@ urlpatterns = [
     path("broadcasts/<int:pk>/update/", BroadcastUpdateView.as_view(), name="broadcast_update"),
     path("broadcasts/<int:pk>/delete/", BroadcastDeleteView.as_view(), name="broadcast_delete"),
 
+    path("broadcasts/<int:pk>/send/", BroadcastSendView.as_view(), name="broadcast_send"),
 
 ]
 
