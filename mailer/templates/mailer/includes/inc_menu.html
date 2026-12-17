@@ -9,10 +9,13 @@
 
 
         {% if user.is_authenticated %}
-        <a class="p-2 btn btn-outline-primary" href="{% url 'users:logout' %}">Выход</a>
-        <span class="p-2 text-muted">{{ user.email }}</span>
+            <form method="post" action="{% url 'users:logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="p-2 btn btn-outline-primary">Выход</button>
+            </form>
+            <span class="p-2 text-muted">{{ user.email }}</span>
         {% else %}
-        <a class="p-2 btn btn-outline-primary" href="{% url 'users:login' %}">Вход</a>
+            <a class="p-2 btn btn-outline-primary" href="{% url 'users:login' %}">Вход</a>
         {% endif %}
 
     </nav>

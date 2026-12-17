@@ -56,6 +56,7 @@ class Broadcast(models.Model):
         ('created', 'Создана'),
         ('started', 'Запущена'),
         ('finished', 'Завершена'),
+        ('disabled', 'Отключена'),
     ]
     start_time = models.DateTimeField(verbose_name="Дата и время начала отправки", help_text="Формат %d.%m.%Y %H:%M")
     end_time = models.DateTimeField(verbose_name="Дата и время окончания отправки", help_text="Формат %d.%m.%Y %H:%M")
@@ -81,16 +82,18 @@ class Broadcast(models.Model):
 
 
     def update_status(self):
-            current_time = timezone.now()
-            if current_time < self.start_time:
-                new_status = 'created'
-            elif self.start_time <= current_time <= self.end_time:
-                new_status = 'started'
-            else:
-                new_status = 'finished'
-            if self.status != new_status:
-                self.status = new_status
-                self.save()
+        if self.status == 'disabled':
+            return
+        current_time = timezone.now()
+        if current_time < self.start_time:
+            new_status = 'created'
+        elif self.start_time <= current_time <= self.end_time:
+            new_status = 'started'
+        else:
+            new_status = 'finished'
+        if self.status != new_status:
+            self.status = new_status
+            self.save()
 
 
     def __str__(self):
