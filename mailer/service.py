@@ -7,6 +7,20 @@ from .models import Broadcast, Attempt
 def send_broadcast(broadcast: Broadcast) -> dict:
     now = timezone.now()
 
+    if broadcast.status == 'finished':
+        return {
+            "error": "Рассылка уже завершена.",
+            "sent": 0,
+            "failed": 0,
+        }
+
+    if broadcast.status == 'disabled':
+        return {
+            "error": "Рассылка отключена менеджером и не может быть отправлена.",
+            "sent": 0,
+            "failed": 0,
+        }
+
 
     if not (broadcast.start_time <= now <= broadcast.end_time):
         return {
