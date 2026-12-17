@@ -1,0 +1,20 @@
+{% extends 'mailer/home.html' %}
+{% block content %}
+<div class="container my-5">
+
+    <h2>Войти</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="mt-3 text-left">
+            <button type="submit" class="btn btn-outline-primary">Войти</button>
+            <a class="btn btn-outline-primary" href="{% url 'users:register' %}">Регистрация</a>
+            <a class="btn btn-link" href="{% url 'users:password_reset' %}">Забыли пароль?</a>
+        </div>
+    </form>
+
+</div>
+{% endblock %}
+
+
